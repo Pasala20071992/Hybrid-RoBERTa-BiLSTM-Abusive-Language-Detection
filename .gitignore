@@ -1,0 +1,29 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset files
+*.csv
+*.zip
+
+# Model files
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Secrets
+.env
+.env.*
+
+# Temporary files
+*.log
+.DS_Store

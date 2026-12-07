@@ -1,6 +1,8 @@
+
 from ekphrasis.classes.preprocessor import TextPreProcessor
 from ekphrasis.classes.tokenizer import SocialTokenizer
 from nltk.stem import SnowballStemmer
+import re
 
 
 # Snowball Stemmer
@@ -11,12 +13,6 @@ stemmer = SnowballStemmer("english")
 text_processor = TextPreProcessor(
     normalize=[
         "url",
-        "email",
-        "percent",
-        "money",
-        "phone",
-        "time",
-        "date",
         "number",
         "user"
     ],
@@ -42,7 +38,7 @@ text_processor = TextPreProcessor(
 
 def preprocess_text(text):
 
-    # Convert to string
+    # Convert input to string
     text = str(text)
 
     # -----------------------------------
@@ -52,13 +48,24 @@ def preprocess_text(text):
     tokens = text_processor.pre_process_doc(text)
 
     # -----------------------------------
-    # 2. Convert tokens to string
+    # 2. Replace smile emoticons
+    # -----------------------------------
+
+    smile_emoticons = [":-)", ":)", ":-D", ":D", ";-)", ";)"]
+
+    tokens = [
+        "<SMILE>" if token.lower() in [s.lower() for s in smile_emoticons] else token
+        for token in tokens
+    ]
+
+    # -----------------------------------
+    # 3. Convert tokens to string
     # -----------------------------------
 
     text = " ".join(tokens)
 
     # -----------------------------------
-    # 3. Remove special characters
+    # 4. Remove special characters
     # -----------------------------------
 
     text = text.replace("@", "")
@@ -70,13 +77,13 @@ def preprocess_text(text):
     text = text.replace("#", "")
 
     # -----------------------------------
-    # 4. Remove extra spaces
+    # 5. Remove extra spaces
     # -----------------------------------
 
     text = " ".join(text.split())
 
     # -----------------------------------
-    # 5. Snowball stemming
+    # 6. Snowball stemming
     # -----------------------------------
 
     words = text.split()
@@ -99,7 +106,7 @@ def preprocess_text(text):
 
 if __name__ == "__main__":
 
-    text = "Hello #StopAbuseNow #NoMoreHate #CyberBullying"
+    text = "HELLOOO!!! @john Check https://example.com #StopAbuseNow :-) 123"
 
     result = preprocess_text(text)
 
